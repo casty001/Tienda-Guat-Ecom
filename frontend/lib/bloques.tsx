@@ -671,8 +671,7 @@ function BloqueCompra({
           }}
         >
           PRECIO FINAL{" "}
-          <span style={{ color: "#dc2626" }}>${precio.toFixed(2)}</span>
-        </h3>
+<span style={{ color: "#dc2626" }}>Q {precio.toLocaleString('es-GT')}</span>        </h3>
       )}
 
       <div
@@ -1915,7 +1914,7 @@ function CabeceraProducto({
               color: colorPrecio || "#1d4ed8",
             }}
           >
-            ${precio.toFixed(2)}
+            {new Intl.NumberFormat('es-GT', { style: 'currency', currency: 'GTQ', minimumFractionDigits: 0 }).format(precio)}
           </span>
         )}
 
@@ -1928,7 +1927,7 @@ function CabeceraProducto({
               color: colorPrecioAntes || "#a1a1a1",
             }}
           >
-            ${precioAntes.toFixed(2)}
+            {new Intl.NumberFormat('es-GT', { style: 'currency', currency: 'GTQ', minimumFractionDigits: 0 }).format(precioAntes)}
           </span>
         )}
 
@@ -2867,7 +2866,7 @@ function SelectorUnidades({
                     ...estilosTipografia,
                   }}
                 >
-                  ${Number(op.precio || 0).toFixed(2)}
+                  Q {Number(op.precio || 0).toLocaleString('es-GT')}
                 </div>
 
                 {/* Badge MEJOR OFERTA */}
@@ -3003,7 +3002,7 @@ function SelectorUnidades({
                           ...estilosTipografia,
                         }}
                       >
-                        ${precioAntes.toFixed(2)}
+Q {precioAntes.toLocaleString('es-GT')}
                       </span>
                     )}
                     <span
@@ -3014,7 +3013,7 @@ function SelectorUnidades({
                         ...estilosTipografia,
                       }}
                     >
-                      ${precio.toFixed(2)}
+Q {precio.toLocaleString('es-GT')}
                     </span>
                   </div>
                 </div>
