@@ -149,7 +149,7 @@ export default function ProductoClient({
               },
             ],
             value: Number(producto.precio || 0),
-            currency: "USD",
+            currency: "GTQ",
           });
         }
 
@@ -167,7 +167,7 @@ export default function ProductoClient({
             content_type: "product",
             content_name: producto.nombre,
             value: Number(producto.precio || 0),
-            currency: "USD",
+            currency: "GTQ",
           });
         }
       }
@@ -200,7 +200,7 @@ export default function ProductoClient({
             },
           ],
           value: Number(producto.precio || 0),
-          currency: "USD",
+          currency: "GTQ",
         });
       }
 
@@ -211,7 +211,7 @@ export default function ProductoClient({
           content_type: "product",
           content_name: producto.nombre,
           value: Number(producto.precio || 0),
-          currency: "USD",
+          currency: "GTQ",
         });
       }
     }
@@ -270,11 +270,13 @@ export default function ProductoClient({
       const bloqueado = res?.data?.bloqueado === true;
 
       if (!bloqueado && typeof window !== "undefined") {
-        // Normalizar teléfono a E.164 → "+593991234567"
+        // Normalizar teléfono a E.164 → "+50255123456" (Guatemala)
         let tel = String(data.telefono || "")
           .replace(/\D/g, "")
-          .replace(/^0+/, "");
-        const telefonoE164 = tel.startsWith("593") ? `+${tel}` : `+593${tel}`;
+          .replace(/^0+/, ""); // Quita el 0 inicial
+        
+        // Si ya viene con 502, lo usa; si no, se lo agrega.
+        const telefonoE164 = tel.startsWith("502") ? `+${tel}` : `+502${tel}`;
 
         if ((window as any).ttq) {
           const externalIdHash = await sha256Hex(getOrCreateAnonId());
@@ -296,7 +298,7 @@ export default function ProductoClient({
                 },
               ],
               value: Number(precioTotal || 0),
-              currency: "USD",
+              currency: "GTQ",
             },
             { event_id: eventId },
           );
@@ -313,7 +315,7 @@ export default function ProductoClient({
               content_type: "product",
               content_name: producto.nombre,
               value: Number(precioTotal || 0),
-              currency: "USD",
+              currency: "GTQ",
             },
             { eventID: eventId },
           );

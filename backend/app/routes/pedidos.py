@@ -451,16 +451,18 @@ class ResultadoWhatsApp(TicketWhatsApp):
     detalle: str = Field(default="", max_length=300)
 
 
-def _telefono_ecuador(valor):
+def _telefono_guatemala(valor):
     digitos = re.sub(r"\D", "", str(valor or ""))
-    if re.fullmatch(r"09\d{8}", digitos):
-        return "593" + digitos[1:]
-    if re.fullmatch(r"9\d{8}", digitos):
-        return "593" + digitos
-    if re.fullmatch(r"5939\d{8}", digitos):
+    
+    # Si ya viene con el código de país 502
+    if re.fullmatch(r"502\d{8}", digitos):
         return digitos
-    raise HTTPException(422, "El pedido no tiene un teléfono móvil ecuatoriano válido.")
-
+        
+    # Si son solo los 8 dígitos (ej. 55123456)
+    if re.fullmatch(r"[2-7]\d{7}", digitos):
+        return "502" + digitos
+        
+    raise HTTPException(422, "El pedido no tiene un teléfono móvil guatemalteco válido.")
 
 def _mensaje_guia(transportadora, guia, pedido=None):
     datos = dict(pedido or {})
@@ -525,7 +527,7 @@ def autorizar_whatsapp_guia(
         if control.get("estado") != "pendiente":
             raise HTTPException(409, "Esta notificación ya fue reservada o intentada.")
 
-        telefono = _telefono_ecuador(
+        telefono = _telefono_guatemala(
             pedido.get("telefonoNormalizado") or pedido.get("telefono")
         )
         if tipo == "guia_enviada" and (
@@ -594,7 +596,7 @@ def consumir_whatsapp_guia(datos: TicketWhatsApp):
         ):
             raise HTTPException(409, "Autorización vencida o pedido inválido.")
 
-        telefono = _telefono_ecuador(
+        telefono = _telefono_guatemala(
             pedido.get("telefonoNormalizado") or pedido.get("telefono")
         )
 

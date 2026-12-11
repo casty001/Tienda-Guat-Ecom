@@ -28,8 +28,9 @@ def enviar_purchase_meta(pedido: dict, request_meta: dict = None):
     telefono = ''.join(filter(str.isdigit, telefono))
     telefono = telefono.lstrip("0")
 
-    if not telefono.startswith("593"):
-        telefono = f"593{telefono}"
+    # 👇 CORRECCIÓN GUATEMALA: Prefijo 502
+    if not telefono.startswith("502"):
+        telefono = f"502{telefono}"
 
     nombre_completo = str(pedido.get("nombre", "")).strip()
     partes_nombre = nombre_completo.split(" ")
@@ -58,7 +59,8 @@ def enviar_purchase_meta(pedido: dict, request_meta: dict = None):
     if departamento:
         user_data["st"] = [hash_sha256(departamento)]
 
-    user_data["country"] = [hash_sha256("ec")]
+    # 👇 CORRECCIÓN GUATEMALA: "gt"
+    user_data["country"] = [hash_sha256("gt")]
 
     if pedido.get("fbp"):
         user_data["fbp"] = pedido.get("fbp")
@@ -82,7 +84,8 @@ def enviar_purchase_meta(pedido: dict, request_meta: dict = None):
                 "event_source_url": pedido.get("url", ""),
                 "user_data": user_data,
                 "custom_data": {
-                    "currency": "USD",
+                    # 👇 CORRECCIÓN GUATEMALA: "GTQ"
+                    "currency": "GTQ",
                     "value": float(pedido.get("precio") or 0),
                     "content_ids": [pedido.get("productoId")],
                     "content_name": pedido.get("productoNombre"),
