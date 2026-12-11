@@ -51,7 +51,6 @@ export default function FloatingOrderModal({
   const colorModal = producto.plantilla?.tema?.colorModal || "#9333ea";
   const colorBoton = producto.plantilla?.tema?.colorPrimario || "#cb1515";
 
-  // 👇 1. EXTRAER CONFIGURACIÓN Y TEXTOS DINÁMICOS DEL ADMIN
   const config =
     producto.disenoLanding === "moderno"
       ? producto.disenoModerno
@@ -98,7 +97,6 @@ export default function FloatingOrderModal({
     const formData = new FormData(e.currentTarget);
 
     const nombre = String(formData.get("nombre") || "").trim();
-    const telefono = String(formData.get("telefono") || "").trim();
     const direccion = String(formData.get("direccion") || "").trim();
     const referencia = String(formData.get("referencia") || "").trim();
     const departamento = String(formData.get("departamento") || "").trim();
@@ -110,11 +108,7 @@ export default function FloatingOrderModal({
       nuevosErrores.nombre = "Escribe tu nombre completo";
     }
 
-    if (!/^\d+$/.test(telefono)) {
-      nuevosErrores.telefono = "Escribe solo números en tu teléfono";
-    } else if (telefono.replace(/\D/g, "").length < 8) {
-      nuevosErrores.telefono = "Revisa tu número de teléfono (8 dígitos)";
-    }
+    // 👇 Validaciones de teléfono eliminadas
 
     if (!direccion || direccion.length < 5) {
       nuevosErrores.direccion = "Agrega la dirección completa";
@@ -175,7 +169,6 @@ export default function FloatingOrderModal({
           </button>
         </div>
 
-        {/* 👇 2. ALERTA SUPERIOR CONDICIONAL */}
         {mostrarSubtituloModal && subtituloModal && (
           <div className="bg-red-50 p-3 text-center border-b border-red-100">
             <p className="text-red-600 font-bold text-xs md:text-sm leading-tight whitespace-pre-line">
@@ -351,14 +344,8 @@ export default function FloatingOrderModal({
               <input
                 name="telefono"
                 placeholder="55123456"
-                onChange={() => limpiarError("telefono")}
-                className={`w-full p-3 border rounded-lg text-gray-900 ${
-                  errores.telefono ? "border-red-500" : "border-gray-300"
-                }`}
+                className="w-full p-3 border rounded-lg text-gray-900 border-gray-300"
               />
-              {errores.telefono && (
-                <p className="text-red-500 text-sm mt-1">{errores.telefono}</p>
-              )}
             </div>
 
             <div>
@@ -439,7 +426,6 @@ export default function FloatingOrderModal({
               )}
             </div>
 
-            {/* 👇 3. BLOQUE NOTA IMPORTANTE CONDICIONAL */}
             {mostrarTextoImportanteModal && textoImportanteModal && (
               <div className="bg-sky-50 border border-sky-200 rounded-lg p-3 text-center my-1">
                 <p className="text-sky-900 font-bold text-xs md:text-sm whitespace-pre-line leading-relaxed">
