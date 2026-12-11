@@ -1,6 +1,5 @@
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 from typing import Optional
-import re
 
 class PedidoCreate(BaseModel):
     nombre: str
@@ -24,25 +23,7 @@ class PedidoCreate(BaseModel):
     ttclid: Optional[str] = None
     anonId: Optional[str] = None
     url: Optional[str] = None
-    metaPixelId: Optional[str] = None  # 👈 ESTA ES LA LÍNEA NUEVA
-
-
-    @field_validator("telefono")
-    @classmethod
-    def validar_telefono(cls, v: str) -> str:
-        limpio = re.sub(r"\D", "", v or "")
-
-        # normaliza para validar
-        if limpio.startswith("593"):
-            limpio = "0" + limpio[3:]
-        elif len(limpio) == 9 and limpio.startswith("9"):
-            limpio = "0" + limpio
-
-        if len(limpio) != 10 or not limpio.startswith("09"):
-            raise ValueError(
-                "Digita correctamente tu numero de telefono"
-            )
-        return v  # guarda el valor original tal como lo mandó el usuario
+    metaPixelId: Optional[str] = None
 
 class PedidoDespacho(BaseModel):
     transportadora: str = Field(min_length=2, max_length=60)
@@ -52,8 +33,6 @@ class PedidoDespacho(BaseModel):
     @classmethod
     def limpiar_dato_logistico(cls, valor: str) -> str:
         valor = valor.strip()
-
         if not valor:
             raise ValueError("El campo no puede estar vacío")
-
         return valor
