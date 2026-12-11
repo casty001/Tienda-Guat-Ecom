@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator # 👈 AGREGA field_validator AQUÍ
 from typing import Optional
 
 class PedidoCreate(BaseModel):
